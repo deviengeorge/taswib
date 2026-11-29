@@ -14,7 +14,8 @@ public partial class WelcomeWindow : Window
     public WelcomeWindow(string hotkey)
     {
         InitializeComponent();
-        Body.Text = T("w_body", hotkey);
+        KeyCap.Text = hotkey;
+        Arrow.Text = Arabic ? "←" : "→";
         OpenSettingsBtn.Click += (_, _) => { OpenSettings = true; Close(); };
         Ok.Click += (_, _) => Close();
         Opened += (_, _) => { Sample.Focus(); Sample.SelectAll(); }; // selected, so the shortcut works immediately

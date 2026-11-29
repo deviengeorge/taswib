@@ -1,15 +1,26 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:l="using:Taswib" x:Class="Taswib.WelcomeWindow"
-        Title="{l:Tr w_title}" Icon="/taswib.ico" Width="540" Height="330" CanResize="False" Topmost="True"
+        Title="{l:Tr w_title}" Icon="/taswib.ico" Width="540" SizeToContent="Height" CanResize="False" Topmost="True"
         WindowStartupLocation="CenterScreen"
         TransparencyLevelHint="Mica" Background="Transparent" TransparencyBackgroundFallback="{DynamicResource Bg}">
   <DockPanel Margin="24,20,24,22">
     <TextBlock DockPanel.Dock="Top" Classes="title" Text="{l:Tr w_title}"/>
-    <TextBlock DockPanel.Dock="Top" x:Name="Body" Classes="sub" FontSize="14" TextWrapping="Wrap" Margin="0,10,0,12"/>
+    <TextBlock DockPanel.Dock="Top" Classes="sub" FontSize="14" TextWrapping="Wrap" Margin="0,10,0,12" Text="{l:Tr w_body}"/>
     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="10" Margin="0,16,0,0">
       <Button x:Name="OpenSettingsBtn" Content="{l:Tr w_settings}"/>
       <Button x:Name="Ok" Classes="accent" Content="{l:Tr w_ok}"/>
     </StackPanel>
-    <TextBox x:Name="Sample" FlowDirection="LeftToRight" Text="high fd; ;dt phg;" FontSize="20" AcceptsReturn="True" TextWrapping="Wrap"/>
+    <!-- Press [key] -> what the sample turns into -->
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,12,0,0">
+      <TextBlock Text="{l:Tr w_press}" VerticalAlignment="Center"/>
+      <Border Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource Line}" BorderThickness="1,1,1,3"
+              CornerRadius="6" Padding="10,3">
+        <TextBlock x:Name="KeyCap" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+      </Border>
+      <TextBlock x:Name="Arrow" Classes="sub" FontSize="16" VerticalAlignment="Center"/>
+      <TextBlock Text="اهلا بيك كيف حالك" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/>
+    </StackPanel>
+    <TextBox x:Name="Sample" FlowDirection="LeftToRight" Text="high fd; ;dt phg;" FontSize="20" Height="52"
+             VerticalContentAlignment="Center" VerticalAlignment="Top"/>
   </DockPanel>
 </Window>
