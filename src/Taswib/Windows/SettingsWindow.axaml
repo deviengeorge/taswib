@@ -29,8 +29,9 @@
       <Panel x:Name="Pages">
         <!-- 0 General -->
         <StackPanel>
+          <Border Classes="group"><StackPanel>
           <l:Card Title="{l:Tr enabled}" Desc="{l:Tr enabled_d}"><ToggleSwitch x:Name="Enabled"/></l:Card>
-          <l:Card Title="{l:Tr startup}" Desc="{l:Tr startup_d}"><ToggleSwitch x:Name="Startup"/></l:Card>
+          <l:Card Title="{l:Tr startup}" Desc="{l:Tr startup_d}"><ToggleSwitch x:Name="Startup"/></l:Card></StackPanel></Border>
           <l:Card Title="{l:Tr lang}" Desc="{l:Tr lang_d}">
             <ListBox x:Name="Lang" Classes="seg"><ListBoxItem>English</ListBoxItem><ListBoxItem>العربية</ListBoxItem></ListBox>
           </l:Card>
@@ -58,15 +59,17 @@
               <ListBoxItem Content="{l:Tr dirS0}"/><ListBoxItem>EN→AR</ListBoxItem><ListBoxItem>AR→EN</ListBoxItem>
             </ListBox>
           </l:Card>
+          <Border Classes="group"><StackPanel>
           <l:Card Title="{l:Tr switch}" Desc="{l:Tr switch_d}"><ToggleSwitch x:Name="Switch"/></l:Card>
           <l:Card Title="{l:Tr restore}" Desc="{l:Tr restore_d}"><ToggleSwitch x:Name="Restore"/></l:Card>
-          <l:Card Title="{l:Tr sound}" Desc="{l:Tr sound_d}"><ToggleSwitch x:Name="Sound"/></l:Card>
+          <l:Card Title="{l:Tr sound}" Desc="{l:Tr sound_d}"><ToggleSwitch x:Name="Sound"/></l:Card></StackPanel></Border>
         </StackPanel>
 
         <!-- 3 Cleaning -->
         <StackPanel>
+          <Border Classes="group"><StackPanel>
           <l:Card Title="{l:Tr punct_t}" Desc="{l:Tr punct_d}"><ToggleSwitch x:Name="Punct"/></l:Card>
-          <l:Card Title="{l:Tr norm_t}" Desc="{l:Tr norm_d}"><ToggleSwitch x:Name="Norm"/></l:Card>
+          <l:Card Title="{l:Tr norm_t}" Desc="{l:Tr norm_d}"><ToggleSwitch x:Name="Norm"/></l:Card></StackPanel></Border>
         </StackPanel>
 
         <!-- 4 Contact -->
