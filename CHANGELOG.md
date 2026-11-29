@@ -2,6 +2,11 @@
 
 User-facing changes per release. Updates download as a small delta (~130 KB, ~60 KB on the `fd` channel).
 
+## 0.11.0 — 2026-11-29
+- Fresh look: Windows 11 Mica backdrop, the sidebar runs to the top of the window, and the selected page is marked with an accent bar.
+- Related switches are grouped in one box, so pages look less busy.
+- The Welcome window is smaller and shows the shortcut key and what the sample text turns into.
+
 ## 0.10.0 — 2026-11-27
 - Taswib no longer closes and reopens by itself after login when it finds an update; the update installs the next time Taswib starts.
 - Your clipboard comes back exactly as it was after a fix, and Taswib's temporary text stays out of Win+V history.
