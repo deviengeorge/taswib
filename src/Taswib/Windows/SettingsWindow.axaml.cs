@@ -25,6 +25,7 @@ public partial class SettingsWindow : Window
     {
         this.s = s;
         InitializeComponent();
+        CloseBtn.Click += (_, _) => Close();
         savedTimer.Tick += (_, _) => { savedTimer.Stop(); Saved.Text = ""; };
 
         Nav.SelectionChanged += (_, _) => ShowPage(Nav.SelectedIndex);

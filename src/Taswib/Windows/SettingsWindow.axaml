@@ -2,7 +2,9 @@
         xmlns:l="using:Taswib" x:Class="Taswib.SettingsWindow"
         Title="{l:Tr title}" Icon="/taswib.ico" Width="790" Height="560" CanResize="False"
         WindowStartupLocation="CenterScreen"
-        TransparencyLevelHint="Mica" Background="Transparent" TransparencyBackgroundFallback="{DynamicResource Bg}">
+        TransparencyLevelHint="Mica" Background="Transparent" TransparencyBackgroundFallback="{DynamicResource Bg}"
+        ExtendClientAreaToDecorationsHint="True" WindowDecorations="BorderOnly">
+  <Panel>
   <DockPanel>
     <!-- Sidebar -->
     <StackPanel DockPanel.Dock="Left" Width="190">
@@ -96,4 +98,9 @@
       </Panel>
     </DockPanel>
   </DockPanel>
+  <!-- no separate title strip: the sidebar runs to the top; this transparent band drags the window -->
+  <Border Height="32" VerticalAlignment="Top" Background="Transparent" WindowDecorationProperties.ElementRole="TitleBar">
+    <Button x:Name="CloseBtn" Classes="close" HorizontalAlignment="Right" Content="&#xE8BB;"/>
+  </Border>
+  </Panel>
 </Window>
