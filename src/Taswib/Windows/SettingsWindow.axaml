@@ -2,7 +2,7 @@
         xmlns:l="using:Taswib" x:Class="Taswib.SettingsWindow"
         Title="{l:Tr title}" Icon="/taswib.ico" Width="790" Height="560" CanResize="False"
         WindowStartupLocation="CenterScreen"
-        TransparencyLevelHint="Mica" Background="Transparent" TransparencyBackgroundFallback="{DynamicResource Bg}"
+        TransparencyLevelHint="AcrylicBlur, Mica" Background="Transparent" TransparencyBackgroundFallback="{DynamicResource Bg}"
         ExtendClientAreaToDecorationsHint="True" WindowDecorations="BorderOnly">
   <Panel>
   <DockPanel>

@@ -3,7 +3,7 @@
 User-facing changes per release. Updates download as a small delta (~130 KB, ~60 KB on the `fd` channel).
 
 ## 0.11.0 — 2026-11-29
-- Fresh look: Windows 11 Mica backdrop, the sidebar runs to the top of the window, and the selected page is marked with an accent bar.
+- Fresh look: frosted-glass (Acrylic) background, the sidebar runs to the top of the window, and the selected page is marked with an accent bar.
 - Related switches are grouped in one box, so pages look less busy.
 - The Welcome window is smaller and shows the shortcut key and what the sample text turns into.
 
