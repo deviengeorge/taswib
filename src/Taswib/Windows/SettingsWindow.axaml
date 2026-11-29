@@ -1,10 +1,11 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:l="using:Taswib" x:Class="Taswib.SettingsWindow"
         Title="{l:Tr title}" Icon="/taswib.ico" Width="790" Height="560" CanResize="False"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        TransparencyLevelHint="Mica" Background="Transparent" TransparencyBackgroundFallback="{DynamicResource Bg}">
   <DockPanel>
     <!-- Sidebar -->
-    <StackPanel DockPanel.Dock="Left" Width="190" Background="{DynamicResource Side}">
+    <StackPanel DockPanel.Dock="Left" Width="190">
       <StackPanel Orientation="Horizontal" Margin="18,18,18,14" Spacing="10">
         <Image Source="/Assets/logo.png" Width="30" Height="30"/>
         <TextBlock Text="Taswib" FontWeight="SemiBold" VerticalAlignment="Center"/>

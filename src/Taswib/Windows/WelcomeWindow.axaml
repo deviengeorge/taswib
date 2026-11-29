@@ -1,7 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:l="using:Taswib" x:Class="Taswib.WelcomeWindow"
         Title="{l:Tr w_title}" Icon="/taswib.ico" Width="540" Height="330" CanResize="False" Topmost="True"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        TransparencyLevelHint="Mica" Background="Transparent" TransparencyBackgroundFallback="{DynamicResource Bg}">
   <DockPanel Margin="24,20,24,22">
     <TextBlock DockPanel.Dock="Top" Classes="title" Text="{l:Tr w_title}"/>
     <TextBlock DockPanel.Dock="Top" x:Name="Body" Classes="sub" FontSize="14" TextWrapping="Wrap" Margin="0,10,0,12"/>
