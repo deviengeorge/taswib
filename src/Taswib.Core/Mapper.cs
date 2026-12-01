@@ -58,7 +58,7 @@ public static class Mapper
     /// <returns>The converted text; chars with no mapping are kept as they are.</returns>
     public static string Convert(string text, Direction mode = Direction.Auto, bool capsLock = false)
     {
-        // Links stay as they are and don't count toward direction (e.g. a pasted video link above the text).
+        // Links and emails stay as they are and don't count toward direction (e.g. a pasted video link above the text).
         var toEn = Resolve(Url.Replace(text, " "), mode) == Direction.ToEnglish;
         var sb = new StringBuilder(text.Length);
         var at = 0;
@@ -70,10 +70,11 @@ public static class Mapper
         return sb.Append(ConvertPlain(text[at..], toEn, capsLock)).ToString();
     }
 
-    // Full links, or bare domains with a common ending (youtube.com/x, fb.me/x). The ending list keeps
+    // Emails, full links, or bare domains with a common ending (youtube.com/x, fb.me/x). The ending list keeps
     // wrong-layout Arabic (where . types ز) from passing as a domain.
     // ponytail: fixed list of endings; add one when a user hits a missing one.
-    static readonly Regex Url = new(@"(?:https?://|www\.)\S+"
+    static readonly Regex Url = new(@"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}"   // email
+        + @"|(?:https?://|www\.)\S+"
         + @"|(?<![A-Za-z0-9@.-])[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:com|net|org|io|me|be|ly|co|tv|gg|app|dev|eg|info)(?![A-Za-z0-9-])(?:[/?#]\S*)?",
         RegexOptions.IgnoreCase);
 

@@ -12,6 +12,7 @@ Eq(Mapper.Convert("www.example.com/watch?v=xyz اهلا"), "www.example.com/watc
 Eq(Mapper.Convert("youtube.com/watch?v=Ab1 high"), "youtube.com/watch?v=Ab1 اهلا");          // bare domain kept
 Eq(Mapper.Convert("fb.me/xyz high"), "fb.me/xyz اهلا");
 Eq(Mapper.Convert("u.d."), "عزيز");                                                        // ز is . : not a domain                          // digits stay
+Eq(Mapper.Convert("name.x@gmail.com high"), "name.x@gmail.com اهلا");                     // email kept
 Eq(Mapper.Convert("اهلا", Direction.ToArabic), "اهلا");               // forced direction leaves unmapped text alone
 Eq(Mapper.Convert("high", Direction.ToEnglish), "high");
 Eq(Mapper.Resolve("high").ToString(), "ToArabic");

@@ -4,6 +4,7 @@ User-facing changes per release. Updates download as a small delta (~130 KB, ~60
 
 ## Unreleased
 - Links (`https://…`, `www.…`, and bare ones like `youtube.com/…`) are left untouched when fixing, so fixing the whole box no longer garbles a pasted video link.
+- Email addresses are left untouched when fixing.
 
 ## 0.11.0 — 2026-11-29
 - Fresh look: frosted-glass (Acrylic) background, the sidebar runs to the top of the window, and the selected page is marked with an accent bar.
