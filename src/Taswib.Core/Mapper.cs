@@ -75,7 +75,7 @@ public static class Mapper
     // ponytail: fixed list of endings; add one when a user hits a missing one.
     static readonly Regex Url = new(@"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}"   // email
         + @"|(?:https?://|www\.)\S+"
-        + @"|(?<![A-Za-z0-9@.-])[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:com|net|org|io|me|be|ly|co|tv|gg|app|dev|eg|info)(?![A-Za-z0-9-])(?:[/?#]\S*)?",
+        + @"|(?<![A-Za-z0-9@.-])[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:com|net|org|io|me|be|ly|co|tv|gg|app|dev|eg|info|ai)(?![A-Za-z0-9-])(?:[/?#]\S*)?",
         RegexOptions.IgnoreCase);
 
     static string ConvertPlain(string text, bool toEn, bool capsLock)
