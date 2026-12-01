@@ -2,7 +2,7 @@
 
 User-facing changes per release. Updates download as a small delta (~130 KB, ~60 KB on the `fd` channel).
 
-## Unreleased
+## 0.11.1 — 2026-12-01
 - Links (`https://…`, `www.…`, and bare ones like `youtube.com/…`) are left untouched when fixing, so fixing the whole box no longer garbles a pasted video link.
 - Email addresses are left untouched when fixing.
 
