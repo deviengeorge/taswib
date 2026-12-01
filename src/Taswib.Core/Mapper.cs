@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Taswib.Core;
 
@@ -57,7 +58,23 @@ public static class Mapper
     /// <returns>The converted text; chars with no mapping are kept as they are.</returns>
     public static string Convert(string text, Direction mode = Direction.Auto, bool capsLock = false)
     {
-        var toEn = Resolve(text, mode) == Direction.ToEnglish;
+        // Links stay as they are and don't count toward direction (e.g. a pasted video link above the text).
+        var toEn = Resolve(Url.Replace(text, " "), mode) == Direction.ToEnglish;
+        var sb = new StringBuilder(text.Length);
+        var at = 0;
+        foreach (Match m in Url.Matches(text))
+        {
+            sb.Append(ConvertPlain(text[at..m.Index], toEn, capsLock)).Append(m.Value);
+            at = m.Index + m.Length;
+        }
+        return sb.Append(ConvertPlain(text[at..], toEn, capsLock)).ToString();
+    }
+
+    // ponytail: only http(s):// and www. links; bare "example.com" still converts. Widen the pattern if users hit it.
+    static readonly Regex Url = new(@"(?:https?://|www\.)\S+", RegexOptions.IgnoreCase);
+
+    static string ConvertPlain(string text, bool toEn, bool capsLock)
+    {
         if (capsLock && !toEn)
             text = string.Concat(text.Select(c => c < 128 && char.IsLetter(c) ? (char.IsUpper(c) ? char.ToLowerInvariant(c) : char.ToUpperInvariant(c)) : c));
         var sb = new StringBuilder(text.Length);
