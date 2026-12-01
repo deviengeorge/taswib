@@ -70,8 +70,12 @@ public static class Mapper
         return sb.Append(ConvertPlain(text[at..], toEn, capsLock)).ToString();
     }
 
-    // ponytail: only http(s):// and www. links; bare "example.com" still converts. Widen the pattern if users hit it.
-    static readonly Regex Url = new(@"(?:https?://|www\.)\S+", RegexOptions.IgnoreCase);
+    // Full links, or bare domains with a common ending (youtube.com/x, fb.me/x). The ending list keeps
+    // wrong-layout Arabic (where . types ز) from passing as a domain.
+    // ponytail: fixed list of endings; add one when a user hits a missing one.
+    static readonly Regex Url = new(@"(?:https?://|www\.)\S+"
+        + @"|(?<![A-Za-z0-9@.-])[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:com|net|org|io|me|be|ly|co|tv|gg|app|dev|eg|info)(?![A-Za-z0-9-])(?:[/?#]\S*)?",
+        RegexOptions.IgnoreCase);
 
     static string ConvertPlain(string text, bool toEn, bool capsLock)
     {
