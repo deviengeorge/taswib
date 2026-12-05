@@ -1,0 +1,6 @@
+name: Idea / اقتراح
+description: Suggest a feature / اقترح ميزة
+body:
+  - type: textarea
+    attributes: {label: Idea / الفكرة, description: What should Taswib do, and when would you use it?}
+    validations: {required: true}
